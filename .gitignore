@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+.env
+pooled_dataset.csv
+.claude/settings.local.json
+# course material: kept on disk, not published
+docs/ML_Project_Status_text_copy.pdf
+# handover copy for the friend's push (HAMZA_SPLIT in CLAUDE.md): never pushed from here
+hamza_git/

@@ -1,0 +1,13 @@
+# PSX Compass dark theme (colours from docs/interface_spec.md section 2g)
+[theme]
+base = "dark"
+primaryColor = "#2ee6a0"              # green: UP / positive, buttons
+backgroundColor = "#05100d"           # page
+secondaryBackgroundColor = "#0e1c19"  # cards, sidebar widgets
+textColor = "#e6efec"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false

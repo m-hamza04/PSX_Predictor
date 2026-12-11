@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PSX Compass (local Flask)</title>
+<style>
+  /* same dark theme colours as .streamlit/config.toml */
+  body  { background:#05100d; color:#e6efec; font-family:Arial, sans-serif; margin:30px; }
+  h1    { color:#2ee6a0; margin-bottom:4px; }
+  .card { background:#0e1c19; border-radius:8px; padding:14px; margin:14px 0; max-width:900px; }
+  .selected { outline:2px solid #2ee6a0; }
+  table { border-collapse:collapse; width:100%; }
+  th, td{ text-align:left; padding:6px 8px; border-bottom:1px solid #1f3530; }
+  th    { color:#8aa39c; font-weight:normal; font-size:13px; }
+  .muted{ color:#8aa39c; font-size:13px; }
+  .up   { color:#2ee6a0; }  .down { color:#ff5a4e; }  .unc { color:#f0a53c; }
+  .error{ color:#ff5a4e; margin-top:8px; }
+  input, select, button { font-size:15px; padding:6px 10px; }
+  button{ background:#2ee6a0; border:none; border-radius:5px; cursor:pointer; }
+</style>
+</head>
+<body>
+<h1>PSX Compass</h1>
+<div class="muted">Local Flask page. Same prediction function as the Streamlit app. Analysis tool, not advice. Not a guarantee.</div>
+
+<div class="card">
+  <label for="symbol">Stock symbol </label>
+  <input id="symbol" type="text" placeholder="e.g. FATIMA" autocomplete="off">
+  <label for="strategy"> Strategy </label>
+  <select id="strategy">
+    <option value="per_stock" selected>per_stock (headline)</option>
+    <option value="pooled">pooled</option>
+  </select>
+  <button id="go" onclick="predict()">Predict</button>
+  <span id="status" class="muted"></span>
+  <div id="error" class="error"></div>
+  <div id="valid-list" class="muted"></div>
+</div>
+
+<div id="output"></div>
+
+<script>
+// The 20 valid symbols come from the server (src.predict.SYMBOLS), so the list is never typed twice.
+const SYMBOLS = {{ symbols | tojson }};
+const TITLES = {per_stock: "Per Stock strategy (headline)", pooled: "Pooled strategy (comparison)"};
+
+// "70.0%" from 0.7
+function pct(p) { return (p * 100).toFixed(1) + "%"; }
+
+// "+1.43%" / "-1.39%" from a value already in percent
+function signed(x) { return (x >= 0 ? "+" : "") + x.toFixed(2) + "%"; }
+
+// show a red message (textContent, so the text is never treated as HTML)
+function showError(message, showList) {
+  document.getElementById("error").textContent = message;
+  document.getElementById("valid-list").textContent = showList ? "Valid symbols: " + SYMBOLS.join(", ") : "";
+}
+
+// browser-side check; returns the clean symbol, or null after showing the red message
+function cleanSymbol(raw) {
+  const symbol = raw.trim().toUpperCase();          // " fatima " -> "FATIMA"
+  if (symbol === "") { showError("Please enter a stock symbol.", false); return null; }
+  if (!SYMBOLS.includes(symbol)) {
+    showError(symbol + " is not one of the 20 PSX stocks in this project.", true);
+    return null;
+  }
+  return symbol;
+}
+
+// one table row for one horizon of one strategy
+function horizonRow(h, card) {
+  let label = card.headline_p_up > 0.5 ? "leans UP" : "leans DOWN";
+  let css = card.headline_p_up > 0.5 ? "up" : "down";
+  if (card.uncertain) { label = "UNCERTAIN"; css = "unc"; }
+  return "<tr><td>" + h + " day" + (h === "1" ? "" : "s") + (card.low_confidence ? " <span class='unc'>(low confidence)</span>" : "") + "</td>"
+       + "<td>" + card.target_date + "</td>"
+       + "<td>" + pct(card.headline_p_up) + " (" + card.headline_model.toUpperCase() + ", " + card.models_agree + " agree)</td>"
+       + "<td class='" + css + "'>" + label + "</td>"
+       + "<td>Rs " + card.range_rs.low.toFixed(2) + " to " + card.range_rs.high.toFixed(2)
+       + " (" + signed(card.range_pct.low) + " / " + signed(card.range_pct.high) + ")</td></tr>";
+}
+
+// one card (table) per strategy; the chosen one gets a green outline
+function strategyCard(name, result, isSelected) {
+  const horizons = result.strategies[name].horizons;
+  let rows = "";
+  for (const h of ["1", "5", "10"]) { rows += horizonRow(h, horizons[h]); }
+  return "<div class='card" + (isSelected ? " selected" : "") + "'><b>" + TITLES[name] + (isSelected ? " (selected)" : "")
+       + "</b><table><tr><th>Horizon</th><th>Target date</th><th>P(UP), headline model</th>"
+       + "<th>Label</th><th>80% price range</th></tr>" + rows + "</table></div>";
+}
+
+async function predict() {
+  const output = document.getElementById("output");
+  const status = document.getElementById("status");
+  showError("", false);                             // clear old messages
+  output.innerHTML = "";
+  const symbol = cleanSymbol(document.getElementById("symbol").value);
+  if (symbol === null) return;                      // invalid input: nothing is sent to the server
+  const strategy = document.getElementById("strategy").value;
+  const other = strategy === "per_stock" ? "pooled" : "per_stock";
+
+  status.textContent = "predicting " + symbol + " (first call can take about 30 s)...";
+  document.getElementById("go").disabled = true;
+  let response;
+  try {
+    response = await fetch("/predict?symbol=" + encodeURIComponent(symbol) + "&strategy=" + encodeURIComponent(strategy));
+  } catch (err) {                                   // no answer at all: the server is not running
+    showError("Could not reach the local server. Is python flask_app/app.py running?", false);
+    status.textContent = "";
+    document.getElementById("go").disabled = false;
+    return;
+  }
+  try {
+    const data = await response.json();
+    if (response.status === 500) {
+      showError("Prediction failed and no saved result is available for " + symbol + ".", false);
+    } else if (!response.ok) {                      // 400: the server's own validation message
+      showError(data.error, false);
+    } else {
+      const source = data.source === "live"
+        ? "live (fresh PSX data)"
+        : "using saved result from " + data.generated_at_pkt.replace("T", " ") + " PKT";
+      output.innerHTML =
+          "<div class='card'><b>" + data.symbol + "</b> · last close Rs " + data.last_close.toFixed(2)
+        + " (session " + data.latest_completed_session + ")<br><span class='muted'>Source: " + source
+        + " · UNCERTAIN when P(UP) is between " + pct(data.uncertain_band[0]) + " and " + pct(data.uncertain_band[1])
+        + " · target dates assume no PSX holiday</span></div>"
+        + strategyCard(strategy, data, true)        // chosen strategy first
+        + strategyCard(other, data, false)          // the other one below, for comparison
+        + "<div class='muted'>Probabilities from models trained on past data. Not a guarantee, not advice.</div>";
+    }
+  } catch (err) {                                   // answer was not valid JSON
+    showError("The server sent an answer the page could not read (HTTP " + response.status + ").", false);
+  } finally {
+    status.textContent = "";
+    document.getElementById("go").disabled = false;
+  }
+}
+
+// pressing Enter in the text box also predicts
+document.getElementById("symbol").addEventListener("keydown", function (e) { if (e.key === "Enter") predict(); });
+</script>
+</body>
+</html>

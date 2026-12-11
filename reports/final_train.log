@@ -1,0 +1,704 @@
+PSX Compass final training (v1)  |  49150 rows  |  cutoff 2024-05-22  |  freeze 2026-11-13  |  {'python': '3.12.10', 'sklearn': '1.9.1', 'xgboost': '3.4.1', 'numpy': '2.5.5', 'pandas': '3.1.1'}
+mode both  horizons [1, 5, 10]  stocks 20
+
+### per_stock | horizon 1 ###
+   [MCB]
+      logreg  tuned + validated in     6s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     4s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     3s  best {'model__C': 1.0, 'model__gamma': 'scale'}
+      range   tuned + validated in     6s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 1881 classification / 2450 range rows in 5s
+   [MEBL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    15s  best {'model__max_depth': 5, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 1.0, 'model__gamma': 'scale'}
+      range   tuned + validated in     9s  best {0.1: {'model__max_depth': 3, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 3, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 1961 classification / 2434 range rows in 8s
+   [UBL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    20s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     6s  best {'model__C': 1.0, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 1971 classification / 2452 range rows in 7s
+   [DGKC]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    20s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     7s  best {'model__C': 1.0, 'model__gamma': 'scale'}
+      range   tuned + validated in     8s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2172 classification / 2456 range rows in 7s
+   [FCCL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    17s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     3s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     5s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 2145 classification / 2454 range rows in 6s
+   [LUCK]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 20}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     6s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 2066 classification / 2451 range rows in 5s
+   [EFERT]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    15s  best {'model__max_depth': 3, 'model__min_samples_leaf': 20}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     3s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     6s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 1847 classification / 2454 range rows in 5s
+   [FATIMA]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    15s  best {'model__max_depth': 5, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 1.0, 'model__gamma': 'scale'}
+      range   tuned + validated in     6s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 1939 classification / 2449 range rows in 5s
+   [FFC]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    15s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     3s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 3, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 1807 classification / 2452 range rows in 5s
+   [OGDC]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    15s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 3, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 2030 classification / 2458 range rows in 5s
+   [POL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    15s  best {'model__max_depth': 5, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 1.0, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 3, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 1856 classification / 2456 range rows in 5s
+   [ATRL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 1.0, 'model__gamma': 'scale'}
+      range   tuned + validated in     6s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2165 classification / 2456 range rows in 5s
+   [PRL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 20}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 1.0, 'model__gamma': 'scale'}
+      range   tuned + validated in     6s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 2188 classification / 2456 range rows in 6s
+   [APL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    15s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 1.0, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 3, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 1910 classification / 2447 range rows in 5s
+   [PSO]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    15s  best {'model__max_depth': 5, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     6s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in    10s  best {0.1: {'model__max_depth': 3, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2096 classification / 2447 range rows in 10s
+   [HUBC]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    28s  best {'model__max_depth': 3, 'model__min_samples_leaf': 20}
+      xgb     tuned + validated in     3s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     6s  best {'model__C': 1.0, 'model__gamma': 'scale'}
+      range   tuned + validated in     9s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 1998 classification / 2448 range rows in 9s
+   [ISL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    23s  best {'model__max_depth': 3, 'model__min_samples_leaf': 20}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     5s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 3, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 2164 classification / 2458 range rows in 6s
+   [MUGHAL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.1}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 20}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 3, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2192 classification / 2454 range rows in 6s
+   [HCAR]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 20}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 1.0, 'model__gamma': 'scale'}
+      range   tuned + validated in     6s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 2130 classification / 2456 range rows in 5s
+   [INDU]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     6s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 1828 classification / 2457 range rows in 5s
+
+==============================================================================
+ PER_STOCK  |  horizon 1 day(s)
+==============================================================================
+ Headline models (by validation log loss): {'xgb': 5, 'svm': 5, 'rf': 9, 'logreg': 1}
+ Validation rows with headline P(UP) inside 0.48-0.52: 6514 of 25175 = 25.9%
+ Range validation quantile_gb   coverage 0.775  width 4.71 pp
+ Range validation vol_baseline  coverage 0.775  width 5.02 pp
+ -> range method chosen on validation: quantile_gb
+
+ TEST block, mean over 20 stocks [95% bootstrap CI]
+ model                       log loss                 ROC-AUC                accuracy   Brier
+ logreg      0.6932 [0.6915,0.6950]   0.516 [0.504,0.528]   0.521 [0.510,0.531]  0.2500
+ rf          0.6909 [0.6888,0.6930]   0.533 [0.522,0.545]   0.529 [0.518,0.539]  0.2489
+ xgb         0.6904 [0.6883,0.6924]   0.536 [0.522,0.549]   0.530 [0.521,0.538]  0.2486
+ svm         0.6897 [0.6880,0.6914]   0.548 [0.536,0.559]   0.533 [0.524,0.543]  0.2483
+ majority    0.6922 [0.6909,0.6932]   0.500 [0.500,0.500]   0.517 [0.507,0.527]  0.2495
+ yesterday   2.2467 [2.2104,2.2842]   0.512 [0.504,0.519]   0.513 [0.505,0.521]  0.4771
+ Log loss train (in-sample) / validation (out-of-fold) / test, mean over stocks:
+   logreg   0.6878 / 0.6936 / 0.6932
+   rf       0.6781 / 0.6922 / 0.6909
+   xgb      0.6760 / 0.6926 / 0.6904
+   svm      0.6806 / 0.6926 / 0.6897
+ Range on TEST (target coverage 0.800):
+   quantile_gb   coverage 0.787 [0.768,0.807]  width 4.77 pp
+   vol_baseline  coverage 0.785 [0.780,0.790]  width 5.32 pp
+### per_stock | horizon 1 done in 13.5 min ###
+
+### per_stock | horizon 5 ###
+   [MCB]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 1.0, 'model__gamma': 'scale'}
+      range   tuned + validated in     6s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 1976 classification / 2446 range rows in 5s
+   [MEBL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     6s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 2017 classification / 2430 range rows in 5s
+   [UBL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 3, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2048 classification / 2448 range rows in 6s
+   [DGKC]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 20}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 3, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 2202 classification / 2452 range rows in 6s
+   [FCCL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 20}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 3, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2127 classification / 2450 range rows in 6s
+   [LUCK]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     6s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2074 classification / 2447 range rows in 5s
+   [EFERT]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     6s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 1938 classification / 2450 range rows in 5s
+   [FATIMA]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2009 classification / 2445 range rows in 8s
+   [FFC]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    19s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     3s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 3, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 1881 classification / 2448 range rows in 6s
+   [OGDC]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    18s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     6s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 2054 classification / 2454 range rows in 7s
+   [POL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    19s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     6s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     8s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 1984 classification / 2452 range rows in 7s
+   [ATRL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 2203 classification / 2452 range rows in 6s
+   [PRL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 20}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 3, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 2247 classification / 2452 range rows in 8s
+   [APL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     6s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 1981 classification / 2443 range rows in 5s
+   [PSO]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     6s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2124 classification / 2442 range rows in 5s
+   [HUBC]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 5, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 1.0, 'model__gamma': 'scale'}
+      range   tuned + validated in     6s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2039 classification / 2444 range rows in 5s
+   [ISL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 3, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 2199 classification / 2454 range rows in 6s
+   [MUGHAL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 20}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     6s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2233 classification / 2450 range rows in 6s
+   [HCAR]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     6s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2171 classification / 2452 range rows in 5s
+   [INDU]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    15s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     3s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     6s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 1906 classification / 2453 range rows in 5s
+
+==============================================================================
+ PER_STOCK  |  horizon 5 day(s)
+==============================================================================
+ Headline models (by validation log loss): {'rf': 6, 'logreg': 7, 'svm': 5, 'xgb': 2}
+ Validation rows with headline P(UP) inside 0.48-0.52: 5303 of 25895 = 20.5%
+ Range validation quantile_gb   coverage 0.762  width 11.28 pp
+ Range validation vol_baseline  coverage 0.734  width 11.22 pp
+ -> range method chosen on validation: quantile_gb
+
+ TEST block, mean over 20 stocks [95% bootstrap CI]
+ model                       log loss                 ROC-AUC                accuracy   Brier
+ logreg      0.6941 [0.6908,0.6972]   0.508 [0.495,0.523]   0.523 [0.503,0.543]  0.2504
+ rf          0.6936 [0.6906,0.6965]   0.504 [0.491,0.518]   0.512 [0.493,0.532]  0.2502
+ xgb         0.6927 [0.6898,0.6958]   0.515 [0.498,0.532]   0.520 [0.503,0.537]  0.2498
+ svm         0.6923 [0.6892,0.6953]   0.520 [0.504,0.537]   0.520 [0.504,0.539]  0.2496
+ majority    0.6939 [0.6915,0.6967]   0.500 [0.500,0.500]   0.497 [0.476,0.518]  0.2504
+ Non-overlapping test rows (every 5th row):
+   logreg     log loss 0.6934  AUC 0.515  acc 0.529  (about 102 rows per stock)
+   rf         log loss 0.6933  AUC 0.505  acc 0.508  (about 102 rows per stock)
+   xgb        log loss 0.6925  AUC 0.518  acc 0.516  (about 102 rows per stock)
+   svm        log loss 0.6918  AUC 0.527  acc 0.515  (about 102 rows per stock)
+   majority   log loss 0.6938  AUC 0.500  acc 0.498  (about 102 rows per stock)
+ Log loss train (in-sample) / validation (out-of-fold) / test, mean over stocks:
+   logreg   0.6893 / 0.7008 / 0.6941
+   rf       0.6846 / 0.6992 / 0.6936
+   xgb      0.6836 / 0.7010 / 0.6927
+   svm      0.6844 / 0.6990 / 0.6923
+ Range on TEST (target coverage 0.800):
+   quantile_gb   coverage 0.790 [0.767,0.810]  width 11.69 pp  non-overlap cov 0.787
+   vol_baseline  coverage 0.757 [0.748,0.765]  width 12.01 pp  non-overlap cov 0.756
+### per_stock | horizon 5 done in 12.9 min ###
+
+### per_stock | horizon 10 ###
+   [MCB]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 1984 classification / 2441 range rows in 5s
+   [MEBL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     6s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2049 classification / 2425 range rows in 5s
+   [UBL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    23s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     3s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     7s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in    10s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2083 classification / 2443 range rows in 9s
+   [DGKC]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    28s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     3s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     7s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     9s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2217 classification / 2447 range rows in 8s
+   [FCCL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    21s  best {'model__max_depth': 3, 'model__min_samples_leaf': 20}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     6s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2157 classification / 2445 range rows in 7s
+   [LUCK]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    20s  best {'model__max_depth': 5, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     6s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2104 classification / 2442 range rows in 7s
+   [EFERT]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    20s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     6s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 1999 classification / 2445 range rows in 7s
+   [FATIMA]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    19s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     5s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2001 classification / 2440 range rows in 7s
+   [FFC]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    19s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     5s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     8s  best {0.1: {'model__max_depth': 3, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 1849 classification / 2443 range rows in 7s
+   [OGDC]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    20s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     6s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 2062 classification / 2449 range rows in 7s
+   [POL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    20s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     6s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2049 classification / 2447 range rows in 7s
+   [ATRL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    27s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     3s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     7s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     8s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 2184 classification / 2447 range rows in 8s
+   [PRL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    20s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     7s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 2249 classification / 2447 range rows in 7s
+   [APL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    20s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     5s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2024 classification / 2438 range rows in 7s
+   [PSO]
+      logreg  tuned + validated in     1s  best {'model__C': 0.1}
+      rf      tuned + validated in    20s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     6s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     8s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2169 classification / 2437 range rows in 5s
+   [HUBC]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    15s  best {'model__max_depth': 3, 'model__min_samples_leaf': 20}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     6s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2067 classification / 2439 range rows in 5s
+   [ISL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    15s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     8s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2231 classification / 2449 range rows in 7s
+   [MUGHAL]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    17s  best {'model__max_depth': 3, 'model__min_samples_leaf': 20}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2248 classification / 2445 range rows in 6s
+   [HCAR]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    17s  best {'model__max_depth': 3, 'model__min_samples_leaf': 20}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     5s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     7s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 3, 'model__min_samples_leaf': 20}}
+      final fit (v1) on 2189 classification / 2447 range rows in 7s
+   [INDU]
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    16s  best {'model__max_depth': 3, 'model__min_samples_leaf': 50}
+      xgb     tuned + validated in     2s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in     4s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in     6s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 20}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 1971 classification / 2448 range rows in 6s
+
+==============================================================================
+ PER_STOCK  |  horizon 10 day(s)
+==============================================================================
+ Headline models (by validation log loss): {'xgb': 4, 'logreg': 8, 'svm': 4, 'rf': 4}
+ Validation rows with headline P(UP) inside 0.48-0.52: 4162 of 26310 = 15.8%
+ Range validation quantile_gb   coverage 0.749  width 16.27 pp
+ Range validation vol_baseline  coverage 0.721  width 15.86 pp
+ -> range method chosen on validation: quantile_gb
+
+ TEST block, mean over 20 stocks [95% bootstrap CI]
+ model                       log loss                 ROC-AUC                accuracy   Brier
+ logreg      0.6966 [0.6902,0.7029]   0.507 [0.484,0.531]   0.514 [0.486,0.543]  0.2517
+ rf          0.6947 [0.6883,0.7010]   0.515 [0.490,0.540]   0.521 [0.492,0.551]  0.2508
+ xgb         0.6935 [0.6873,0.6991]   0.519 [0.491,0.545]   0.517 [0.490,0.547]  0.2502
+ svm         0.6944 [0.6890,0.6999]   0.514 [0.488,0.537]   0.516 [0.490,0.543]  0.2506
+ majority    0.6958 [0.6911,0.7005]   0.500 [0.500,0.500]   0.498 [0.462,0.532]  0.2513
+ Non-overlapping test rows (every 10th row):
+   logreg     log loss 0.6982  AUC 0.525  acc 0.511  (about 51 rows per stock)
+   rf         log loss 0.6935  AUC 0.529  acc 0.523  (about 51 rows per stock)
+   xgb        log loss 0.6925  AUC 0.532  acc 0.517  (about 51 rows per stock)
+   svm        log loss 0.6925  AUC 0.535  acc 0.514  (about 51 rows per stock)
+   majority   log loss 0.6956  AUC 0.500  acc 0.505  (about 51 rows per stock)
+ Log loss train (in-sample) / validation (out-of-fold) / test, mean over stocks:
+   logreg   0.6850 / 0.7035 / 0.6966
+   rf       0.6803 / 0.7047 / 0.6947
+   xgb      0.6791 / 0.7037 / 0.6935
+   svm      0.6826 / 0.7029 / 0.6944
+ Range on TEST (target coverage 0.800):
+   quantile_gb   coverage 0.781 [0.753,0.805]  width 16.69 pp  non-overlap cov 0.781
+   vol_baseline  coverage 0.738 [0.725,0.750]  width 17.04 pp  non-overlap cov 0.748
+### per_stock | horizon 10 done in 15.1 min ###
+
+ Saving per_stock model files (v1):
+   saved per_stock/MCB.joblib  2.36 MB
+   saved per_stock/MEBL.joblib  2.57 MB
+   saved per_stock/UBL.joblib  2.39 MB
+   saved per_stock/DGKC.joblib  2.46 MB
+   saved per_stock/FCCL.joblib  2.43 MB
+   saved per_stock/LUCK.joblib  2.68 MB
+   saved per_stock/EFERT.joblib  2.32 MB
+   saved per_stock/FATIMA.joblib  2.56 MB
+   saved per_stock/FFC.joblib  2.30 MB
+   saved per_stock/OGDC.joblib  2.40 MB
+   saved per_stock/POL.joblib  2.52 MB
+   saved per_stock/ATRL.joblib  2.48 MB
+   saved per_stock/PRL.joblib  2.58 MB
+   saved per_stock/APL.joblib  2.39 MB
+   saved per_stock/PSO.joblib  2.70 MB
+   saved per_stock/HUBC.joblib  2.65 MB
+   saved per_stock/ISL.joblib  2.48 MB
+   saved per_stock/MUGHAL.joblib  2.73 MB
+   saved per_stock/HCAR.joblib  2.50 MB
+   saved per_stock/INDU.joblib  2.31 MB
+
+### pooled | horizon 1 ###
+      logreg  tuned + validated in     2s  best {'model__C': 0.01}
+      rf      tuned + validated in    33s  best {'model__max_depth': 5, 'model__min_samples_leaf': 20}
+      xgb     tuned + validated in     4s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in    76s  best {'model__C': 1.0, 'model__gamma': 'scale'}
+      range   tuned + validated in   106s  best {0.1: {'model__max_depth': 3, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 3, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 40346 classification / 49045 range rows in 42s
+
+==============================================================================
+ POOLED  |  horizon 1 day(s)
+==============================================================================
+ Headline models (by validation log loss): {'rf': 9, 'svm': 8, 'xgb': 2, 'logreg': 1}
+ Validation rows with headline P(UP) inside 0.48-0.52: 7673 of 25169 = 30.5%
+ Range validation quantile_gb   coverage 0.790  width 4.82 pp
+ Range validation vol_baseline  coverage 0.775  width 5.01 pp
+ -> range method chosen on validation: quantile_gb
+
+ TEST block, mean over 20 stocks [95% bootstrap CI]
+ model                       log loss                 ROC-AUC                accuracy   Brier
+ logreg      0.6927 [0.6911,0.6943]   0.515 [0.502,0.527]   0.516 [0.505,0.526]  0.2498
+ rf          0.6903 [0.6889,0.6918]   0.542 [0.535,0.549]   0.541 [0.533,0.549]  0.2486
+ xgb         0.6907 [0.6895,0.6919]   0.534 [0.526,0.541]   0.525 [0.518,0.533]  0.2488
+ svm         0.6897 [0.6884,0.6910]   0.541 [0.534,0.550]   0.537 [0.529,0.545]  0.2483
+ majority    0.6924 [0.6914,0.6932]   0.500 [0.500,0.500]   0.520 [0.511,0.530]  0.2496
+ yesterday   2.2467 [2.2104,2.2842]   0.512 [0.504,0.519]   0.513 [0.505,0.521]  0.4771
+ Log loss train (in-sample) / validation (out-of-fold) / test, mean over stocks:
+   logreg   0.6906 / 0.6919 / 0.6927
+   rf       0.6803 / 0.6892 / 0.6903
+   xgb      0.6835 / 0.6903 / 0.6907
+   svm      0.6867 / 0.6898 / 0.6897
+ Range on TEST (target coverage 0.800):
+   quantile_gb   coverage 0.797 [0.780,0.816]  width 4.90 pp
+   vol_baseline  coverage 0.785 [0.780,0.790]  width 5.32 pp
+### pooled | horizon 1 done in 5.3 min ###
+
+### pooled | horizon 5 ###
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    29s  best {'model__max_depth': 3, 'model__min_samples_leaf': 20}
+      xgb     tuned + validated in     4s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in    63s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in    82s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 41413 classification / 48964 range rows in 32s
+
+==============================================================================
+ POOLED  |  horizon 5 day(s)
+==============================================================================
+ Headline models (by validation log loss): {'svm': 1, 'rf': 11, 'xgb': 6, 'logreg': 2}
+ Validation rows with headline P(UP) inside 0.48-0.52: 4100 of 25857 = 15.9%
+ Range validation quantile_gb   coverage 0.788  width 11.56 pp
+ Range validation vol_baseline  coverage 0.734  width 11.21 pp
+ -> range method chosen on validation: quantile_gb
+
+ TEST block, mean over 20 stocks [95% bootstrap CI]
+ model                       log loss                 ROC-AUC                accuracy   Brier
+ logreg      0.6950 [0.6938,0.6964]   0.481 [0.465,0.495]   0.485 [0.469,0.502]  0.2509
+ rf          0.6957 [0.6942,0.6973]   0.489 [0.476,0.502]   0.489 [0.474,0.504]  0.2513
+ xgb         0.6956 [0.6944,0.6970]   0.483 [0.472,0.493]   0.485 [0.471,0.499]  0.2512
+ svm         0.6943 [0.6931,0.6957]   0.506 [0.489,0.520]   0.496 [0.480,0.512]  0.2506
+ majority    0.6943 [0.6932,0.6954]   0.500 [0.500,0.500]   0.486 [0.466,0.507]  0.2506
+ Non-overlapping test rows (every 5th row):
+   logreg     log loss 0.6949  AUC 0.473  acc 0.493  (about 102 rows per stock)
+   rf         log loss 0.6968  AUC 0.472  acc 0.487  (about 102 rows per stock)
+   xgb        log loss 0.6975  AUC 0.454  acc 0.477  (about 102 rows per stock)
+   svm        log loss 0.6958  AUC 0.487  acc 0.484  (about 102 rows per stock)
+   majority   log loss 0.6937  AUC 0.500  acc 0.497  (about 102 rows per stock)
+ Log loss train (in-sample) / validation (out-of-fold) / test, mean over stocks:
+   logreg   0.6924 / 0.6960 / 0.6950
+   rf       0.6888 / 0.6947 / 0.6957
+   xgb      0.6883 / 0.6955 / 0.6956
+   svm      0.6909 / 0.6972 / 0.6943
+ Range on TEST (target coverage 0.800):
+   quantile_gb   coverage 0.804 [0.783,0.824]  width 11.90 pp  non-overlap cov 0.800
+   vol_baseline  coverage 0.757 [0.748,0.765]  width 12.01 pp  non-overlap cov 0.756
+### pooled | horizon 5 done in 5.0 min ###
+
+### pooled | horizon 10 ###
+      logreg  tuned + validated in     1s  best {'model__C': 0.01}
+      rf      tuned + validated in    29s  best {'model__max_depth': 3, 'model__min_samples_leaf': 20}
+      xgb     tuned + validated in     4s  best {'model__learning_rate': 0.05, 'model__max_depth': 2}
+      svm     tuned + validated in    61s  best {'model__C': 0.1, 'model__gamma': 'scale'}
+      range   tuned + validated in    82s  best {0.1: {'model__max_depth': 2, 'model__min_samples_leaf': 50}, 0.9: {'model__max_depth': 2, 'model__min_samples_leaf': 50}}
+      final fit (v1) on 41886 classification / 48864 range rows in 32s
+
+==============================================================================
+ POOLED  |  horizon 10 day(s)
+==============================================================================
+ Headline models (by validation log loss): {'xgb': 2, 'rf': 9, 'svm': 7, 'logreg': 2}
+ Validation rows with headline P(UP) inside 0.48-0.52: 3410 of 26371 = 12.9%
+ Range validation quantile_gb   coverage 0.788  width 16.84 pp
+ Range validation vol_baseline  coverage 0.721  width 15.85 pp
+ -> range method chosen on validation: quantile_gb
+
+ TEST block, mean over 20 stocks [95% bootstrap CI]
+ model                       log loss                 ROC-AUC                accuracy   Brier
+ logreg      0.6982 [0.6957,0.7010]   0.480 [0.458,0.504]   0.459 [0.436,0.483]  0.2526
+ rf          0.6986 [0.6956,0.7014]   0.494 [0.477,0.511]   0.485 [0.468,0.502]  0.2527
+ xgb         0.6981 [0.6954,0.7007]   0.491 [0.474,0.507]   0.480 [0.461,0.498]  0.2525
+ svm         0.6990 [0.6958,0.7020]   0.491 [0.466,0.516]   0.464 [0.437,0.492]  0.2529
+ majority    0.6971 [0.6950,0.6992]   0.500 [0.500,0.500]   0.454 [0.425,0.484]  0.2520
+ Non-overlapping test rows (every 10th row):
+   logreg     log loss 0.6997  AUC 0.473  acc 0.468  (about 51 rows per stock)
+   rf         log loss 0.6981  AUC 0.523  acc 0.495  (about 51 rows per stock)
+   xgb        log loss 0.6981  AUC 0.521  acc 0.487  (about 51 rows per stock)
+   svm        log loss 0.6998  AUC 0.497  acc 0.455  (about 51 rows per stock)
+   majority   log loss 0.6974  AUC 0.500  acc 0.450  (about 51 rows per stock)
+ Log loss train (in-sample) / validation (out-of-fold) / test, mean over stocks:
+   logreg   0.6908 / 0.6996 / 0.6982
+   rf       0.6863 / 0.6975 / 0.6986
+   xgb      0.6855 / 0.6982 / 0.6981
+   svm      0.6907 / 0.6983 / 0.6990
+ Range on TEST (target coverage 0.800):
+   quantile_gb   coverage 0.802 [0.779,0.825]  width 17.22 pp  non-overlap cov 0.812
+   vol_baseline  coverage 0.738 [0.725,0.750]  width 17.04 pp  non-overlap cov 0.748
+### pooled | horizon 10 done in 4.6 min ###
+
+ Saving pooled model files (v1):
+   saved models/pooled.joblib  6.92 MB
+
+==============================================================================
+ WINNER RULE: per_stock vs pooled (TEST block)
+==============================================================================
+
+ horizon 1: same test rows checked for 40 stock/kind groups
+ classifier reading   per_stock   pooled  per_stock better  pooled better   result
+ avg_of_4 (decides)      0.6911   0.6909            12/20          8/20   tie
+ headline                0.6910   0.6898             8/20         12/20   pooled
+ logreg                  0.6932   0.6927             8/20         12/20   pooled
+ rf                      0.6909   0.6903             9/20         11/20   tie
+ xgb                     0.6904   0.6907            11/20          9/20   tie
+ svm                     0.6897   0.6897            11/20          9/20   tie
+ range method used by per_stock: quantile_gb  (mean width 4.77 pp)
+ range method used by pooled: quantile_gb  (mean width 4.90 pp)
+ range coverage          0.7874   0.7967            12/20          8/20   per_stock
+
+ horizon 5: same test rows checked for 40 stock/kind groups
+ classifier reading   per_stock   pooled  per_stock better  pooled better   result
+ avg_of_4 (decides)      0.6932   0.6952            11/20          9/20   tie
+ headline                0.6925   0.6952            11/20          9/20   tie
+ logreg                  0.6941   0.6950            10/20         10/20   tie
+ rf                      0.6936   0.6957            11/20          9/20   tie
+ xgb                     0.6927   0.6956            15/20          5/20   per_stock
+ svm                     0.6923   0.6943            12/20          8/20   per_stock
+ range method used by per_stock: quantile_gb  (mean width 11.69 pp)
+ range method used by pooled: quantile_gb  (mean width 11.90 pp)
+ range coverage          0.7898   0.8037            12/20          8/20   per_stock
+
+ horizon 10: same test rows checked for 40 stock/kind groups
+ classifier reading   per_stock   pooled  per_stock better  pooled better   result
+ avg_of_4 (decides)      0.6948   0.6985            12/20          8/20   per_stock
+ headline                0.6960   0.6977            10/20         10/20   tie
+ logreg                  0.6966   0.6982            11/20          9/20   tie
+ rf                      0.6947   0.6986            12/20          8/20   per_stock
+ xgb                     0.6935   0.6981            13/20          7/20   per_stock
+ svm                     0.6944   0.6990            15/20          5/20   per_stock
+ range method used by per_stock: quantile_gb  (mean width 16.69 pp)
+ range method used by pooled: quantile_gb  (mean width 17.22 pp)
+ range coverage          0.7807   0.8018            11/20          9/20   tie
+
+ saved C:\Users\ibtis\psx_compass\reports\final_comparison.csv
+
+Total time 57.0 min
+summary written to C:\Users\ibtis\psx_compass\reports\final_summary.txt

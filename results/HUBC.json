@@ -1,0 +1,479 @@
+{
+  "symbol": "HUBC",
+  "source": "live",
+  "generated_at_pkt": "2026-11-21T18:58",
+  "latest_completed_session": "2026-11-20",
+  "last_close": 209.81,
+  "live_price": null,
+  "uncertain_band": [
+    0.48,
+    0.52
+  ],
+  "headline_strategy": "per_stock",
+  "model_version": "v1",
+  "trend": {
+    "price_vs_sma20": 4.472,
+    "rsi_14": 61.99,
+    "rsi_zone": "neutral",
+    "volume_vs_normal": 1.159
+  },
+  "strategies": {
+    "per_stock": {
+      "horizons": {
+        "1": {
+          "target_date": "2026-11-23",
+          "p_up": {
+            "logreg": 0.4797,
+            "rf": 0.4592,
+            "xgb": 0.4583,
+            "svm": 0.4877
+          },
+          "headline_model": "svm",
+          "headline_p_up": 0.4877,
+          "uncertain": true,
+          "models_agree": "4 of 4",
+          "low_confidence": false,
+          "range_method": "quantile_gb",
+          "range_pct": {
+            "low": -1.687,
+            "high": 1.994
+          },
+          "range_rs": {
+            "low": 206.27,
+            "high": 213.99
+          },
+          "expected_return_pct": null,
+          "typical_move_pct": 1.975
+        },
+        "5": {
+          "target_date": "2026-11-27",
+          "p_up": {
+            "logreg": 0.4963,
+            "rf": 0.4972,
+            "xgb": 0.503,
+            "svm": 0.5108
+          },
+          "headline_model": "logreg",
+          "headline_p_up": 0.4963,
+          "uncertain": true,
+          "models_agree": "2 of 4",
+          "low_confidence": true,
+          "range_method": "quantile_gb",
+          "range_pct": {
+            "low": -4.515,
+            "high": 4.721
+          },
+          "range_rs": {
+            "low": 200.34,
+            "high": 219.71
+          },
+          "expected_return_pct": null,
+          "typical_move_pct": 4.416
+        },
+        "10": {
+          "target_date": "2026-12-04",
+          "p_up": {
+            "logreg": 0.4982,
+            "rf": 0.5086,
+            "xgb": 0.5078,
+            "svm": 0.5356
+          },
+          "headline_model": "rf",
+          "headline_p_up": 0.5086,
+          "uncertain": true,
+          "models_agree": "3 of 4",
+          "low_confidence": true,
+          "range_method": "quantile_gb",
+          "range_pct": {
+            "low": -6.27,
+            "high": 7.751
+          },
+          "range_rs": {
+            "low": 196.65,
+            "high": 226.07
+          },
+          "expected_return_pct": null,
+          "typical_move_pct": 6.245
+        }
+      }
+    },
+    "pooled": {
+      "horizons": {
+        "1": {
+          "target_date": "2026-11-23",
+          "p_up": {
+            "logreg": 0.4968,
+            "rf": 0.5183,
+            "xgb": 0.5052,
+            "svm": 0.4773
+          },
+          "headline_model": "svm",
+          "headline_p_up": 0.4773,
+          "uncertain": false,
+          "models_agree": "2 of 4",
+          "low_confidence": false,
+          "range_method": "quantile_gb",
+          "range_pct": {
+            "low": -1.865,
+            "high": 2.685
+          },
+          "range_rs": {
+            "low": 205.9,
+            "high": 215.44
+          },
+          "expected_return_pct": null,
+          "typical_move_pct": 1.975
+        },
+        "5": {
+          "target_date": "2026-11-27",
+          "p_up": {
+            "logreg": 0.4982,
+            "rf": 0.5023,
+            "xgb": 0.5001,
+            "svm": 0.4931
+          },
+          "headline_model": "rf",
+          "headline_p_up": 0.5023,
+          "uncertain": true,
+          "models_agree": "2 of 4",
+          "low_confidence": true,
+          "range_method": "quantile_gb",
+          "range_pct": {
+            "low": -4.988,
+            "high": 6.992
+          },
+          "range_rs": {
+            "low": 199.34,
+            "high": 224.48
+          },
+          "expected_return_pct": null,
+          "typical_move_pct": 4.416
+        },
+        "10": {
+          "target_date": "2026-12-04",
+          "p_up": {
+            "logreg": 0.5054,
+            "rf": 0.5218,
+            "xgb": 0.5163,
+            "svm": 0.4836
+          },
+          "headline_model": "svm",
+          "headline_p_up": 0.4836,
+          "uncertain": true,
+          "models_agree": "1 of 4",
+          "low_confidence": true,
+          "range_method": "quantile_gb",
+          "range_pct": {
+            "low": -7.03,
+            "high": 9.7
+          },
+          "range_rs": {
+            "low": 195.06,
+            "high": 230.16
+          },
+          "expected_return_pct": null,
+          "typical_move_pct": 6.245
+        }
+      }
+    }
+  },
+  "past": {
+    "1M": {
+      "return_pct": 7.656,
+      "high": 210.75,
+      "low": 186.1,
+      "max_drawdown_pct": -3.095,
+      "avg_return_pct": 0.367
+    },
+    "6M": {
+      "return_pct": 2.702,
+      "high": 238.75,
+      "low": 186.1,
+      "max_drawdown_pct": -20.28,
+      "avg_return_pct": 0.0328
+    },
+    "1Y": {
+      "return_pct": -1.917,
+      "high": 249.99,
+      "low": 186.1,
+      "max_drawdown_pct": -23.074,
+      "avg_return_pct": 0.0148
+    },
+    "big_moves": {
+      "share_days_ge_3pct": 0.1061,
+      "share_5d_windows_ge_5pct": 0.1854
+    }
+  },
+  "trust": {
+    "per_stock": {
+      "1": {
+        "classifiers": {
+          "logreg": {
+            "log_loss": 0.7031021230272603,
+            "roc_auc": 0.47415461859536623,
+            "accuracy": 0.5009708737864078,
+            "baseline_log_loss": 0.6918436852586476,
+            "baseline_accuracy": 0.5262135922330097
+          },
+          "rf": {
+            "log_loss": 0.6974666086779097,
+            "roc_auc": 0.4979281350190551,
+            "accuracy": 0.5029126213592233,
+            "baseline_log_loss": 0.6918436852586476,
+            "baseline_accuracy": 0.5262135922330097
+          },
+          "xgb": {
+            "log_loss": 0.6933037499531444,
+            "roc_auc": 0.5104046942108765,
+            "accuracy": 0.5203883495145631,
+            "baseline_log_loss": 0.6918436852586476,
+            "baseline_accuracy": 0.5262135922330097
+          },
+          "svm": {
+            "log_loss": 0.6957793813879207,
+            "roc_auc": 0.4863740850523259,
+            "accuracy": 0.5048543689320388,
+            "baseline_log_loss": 0.6918436852586476,
+            "baseline_accuracy": 0.5262135922330097
+          }
+        },
+        "range": {
+          "quantile_gb": {
+            "coverage": 0.7618270799347472,
+            "width": 4.349561477651077
+          },
+          "vol_baseline": {
+            "coverage": 0.7879282218597063,
+            "width": 5.225129680334835
+          }
+        }
+      },
+      "5": {
+        "classifiers": {
+          "logreg": {
+            "log_loss": 0.6958337095276413,
+            "roc_auc": 0.5249880225176667,
+            "accuracy": 0.5087040618955513,
+            "baseline_log_loss": 0.6945765908407358,
+            "baseline_accuracy": 0.48936170212765956
+          },
+          "rf": {
+            "log_loss": 0.6972788892280777,
+            "roc_auc": 0.49534375374296324,
+            "accuracy": 0.4990328820116054,
+            "baseline_log_loss": 0.6945765908407358,
+            "baseline_accuracy": 0.48936170212765956
+          },
+          "xgb": {
+            "log_loss": 0.6946133403472975,
+            "roc_auc": 0.499565816265421,
+            "accuracy": 0.4990328820116054,
+            "baseline_log_loss": 0.6945765908407358,
+            "baseline_accuracy": 0.48936170212765956
+          },
+          "svm": {
+            "log_loss": 0.7007292106797993,
+            "roc_auc": 0.4766439094502335,
+            "accuracy": 0.4874274661508704,
+            "baseline_log_loss": 0.6945765908407358,
+            "baseline_accuracy": 0.48936170212765956
+          }
+        },
+        "range": {
+          "quantile_gb": {
+            "coverage": 0.7586776859504132,
+            "width": 10.18697083171666
+          },
+          "vol_baseline": {
+            "coverage": 0.7818181818181819,
+            "width": 11.7287059410322
+          }
+        }
+      },
+      "10": {
+        "classifiers": {
+          "logreg": {
+            "log_loss": 0.7037529172353814,
+            "roc_auc": 0.49835737993632734,
+            "accuracy": 0.4989733059548255,
+            "baseline_log_loss": 0.6953244784897407,
+            "baseline_accuracy": 0.4681724845995893
+          },
+          "rf": {
+            "log_loss": 0.7043631789491727,
+            "roc_auc": 0.46880715301767933,
+            "accuracy": 0.5051334702258727,
+            "baseline_log_loss": 0.6953244784897407,
+            "baseline_accuracy": 0.4681724845995893
+          },
+          "xgb": {
+            "log_loss": 0.7021245707077516,
+            "roc_auc": 0.4471144076407234,
+            "accuracy": 0.45790554414784396,
+            "baseline_log_loss": 0.6953244784897407,
+            "baseline_accuracy": 0.4681724845995893
+          },
+          "svm": {
+            "log_loss": 0.699702349972155,
+            "roc_auc": 0.4440831809252862,
+            "accuracy": 0.4517453798767967,
+            "baseline_log_loss": 0.6953244784897407,
+            "baseline_accuracy": 0.4681724845995893
+          }
+        },
+        "range": {
+          "quantile_gb": {
+            "coverage": 0.7210084033613445,
+            "width": 13.430556345875416
+          },
+          "vol_baseline": {
+            "coverage": 0.7495798319327731,
+            "width": 16.68746567716563
+          }
+        }
+      }
+    },
+    "pooled": {
+      "1": {
+        "classifiers": {
+          "logreg": {
+            "log_loss": 0.6945040370328844,
+            "roc_auc": 0.48970116750347836,
+            "accuracy": 0.5029126213592233,
+            "baseline_log_loss": 0.6917856101275326,
+            "baseline_accuracy": 0.5262135922330097
+          },
+          "rf": {
+            "log_loss": 0.6920501846795647,
+            "roc_auc": 0.5273274454056016,
+            "accuracy": 0.5106796116504855,
+            "baseline_log_loss": 0.6917856101275326,
+            "baseline_accuracy": 0.5262135922330097
+          },
+          "xgb": {
+            "log_loss": 0.6922022648017847,
+            "roc_auc": 0.5236374085052325,
+            "accuracy": 0.5184466019417475,
+            "baseline_log_loss": 0.6917856101275326,
+            "baseline_accuracy": 0.5262135922330097
+          },
+          "svm": {
+            "log_loss": 0.692711685410061,
+            "roc_auc": 0.5197356481761539,
+            "accuracy": 0.5203883495145631,
+            "baseline_log_loss": 0.6917856101275326,
+            "baseline_accuracy": 0.5262135922330097
+          }
+        },
+        "range": {
+          "quantile_gb": {
+            "coverage": 0.7765089722675367,
+            "width": 4.797821622604418
+          },
+          "vol_baseline": {
+            "coverage": 0.7879282218597063,
+            "width": 5.225129680334835
+          }
+        }
+      },
+      "5": {
+        "classifiers": {
+          "logreg": {
+            "log_loss": 0.6944313448755403,
+            "roc_auc": 0.4934423284225656,
+            "accuracy": 0.5009671179883946,
+            "baseline_log_loss": 0.694126316489447,
+            "baseline_accuracy": 0.48936170212765956
+          },
+          "rf": {
+            "log_loss": 0.6941907955014102,
+            "roc_auc": 0.4955533596837945,
+            "accuracy": 0.504835589941973,
+            "baseline_log_loss": 0.694126316489447,
+            "baseline_accuracy": 0.48936170212765956
+          },
+          "xgb": {
+            "log_loss": 0.6944889088233138,
+            "roc_auc": 0.489834111869685,
+            "accuracy": 0.48936170212765956,
+            "baseline_log_loss": 0.694126316489447,
+            "baseline_accuracy": 0.48936170212765956
+          },
+          "svm": {
+            "log_loss": 0.6943366873110648,
+            "roc_auc": 0.5007336207929094,
+            "accuracy": 0.4951644100580271,
+            "baseline_log_loss": 0.694126316489447,
+            "baseline_accuracy": 0.48936170212765956
+          }
+        },
+        "range": {
+          "quantile_gb": {
+            "coverage": 0.8181818181818182,
+            "width": 11.7878513066028
+          },
+          "vol_baseline": {
+            "coverage": 0.7818181818181819,
+            "width": 11.7287059410322
+          }
+        }
+      },
+      "10": {
+        "classifiers": {
+          "logreg": {
+            "log_loss": 0.6991666033095975,
+            "roc_auc": 0.45573392941813995,
+            "accuracy": 0.4702258726899384,
+            "baseline_log_loss": 0.6960787199240243,
+            "baseline_accuracy": 0.4681724845995893
+          },
+          "rf": {
+            "log_loss": 0.703513856224867,
+            "roc_auc": 0.4443033258822733,
+            "accuracy": 0.45585215605749485,
+            "baseline_log_loss": 0.6960787199240243,
+            "baseline_accuracy": 0.4681724845995893
+          },
+          "xgb": {
+            "log_loss": 0.7022801353548169,
+            "roc_auc": 0.43618336381494277,
+            "accuracy": 0.44763860369609854,
+            "baseline_log_loss": 0.6960787199240243,
+            "baseline_accuracy": 0.4681724845995893
+          },
+          "svm": {
+            "log_loss": 0.70014267593872,
+            "roc_auc": 0.44492989229831337,
+            "accuracy": 0.46406570841889117,
+            "baseline_log_loss": 0.6960787199240243,
+            "baseline_accuracy": 0.4681724845995893
+          }
+        },
+        "range": {
+          "quantile_gb": {
+            "coverage": 0.8100840336134454,
+            "width": 17.063473508801394
+          },
+          "vol_baseline": {
+            "coverage": 0.7495798319327731,
+            "width": 16.68746567716563
+          }
+        }
+      }
+    },
+    "winner": {
+      "1": {
+        "classifier": "tie",
+        "range": "tie"
+      },
+      "5": {
+        "classifier": "tie",
+        "range": "tie"
+      },
+      "10": {
+        "classifier": "per_stock",
+        "range": "tie"
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+[MCB] done
+[MEBL] done
+[UBL] done
+[DGKC] done
+[FCCL] done
+[LUCK] done
+[EFERT] done
+[FATIMA] done
+[FFC] done
+[OGDC] done
+[POL] done
+[ATRL] done
+[PRL] done
+[APL] done
+[PSO] done
+[HUBC] done
+[ISL] done
+[MUGHAL] done
+[HCAR] done
+[INDU] done
+rebuild check: largest difference from the Stage C test log loss = 1.84e-10
+saved reports/graphs_calibration.csv and reports/graphs_importance.csv
+
+1-day, average over the 4 models and 20 stocks (log loss increase when shuffled):
+feature
+mkt_ret        +0.00089
+close_pos      +0.00067
+gap_pct        +0.00040
+vol_10d        +0.00039
+vol_ratio      +0.00033
+ret_5d         +0.00005
+rsi_14         +0.00003
+sma20_ratio    -0.00003
+ret_1d         -0.00006
